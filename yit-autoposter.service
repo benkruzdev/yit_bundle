@@ -1,0 +1,16 @@
+[Unit]
+Description=YIT Autoposter (YouTube Shorts -> Instagram Reels)
+After=network.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/yit
+Environment="PYTHONUNBUFFERED=1"
+ExecStart=/opt/yit/.venv/bin/python /opt/yit/yit_autoposter.py
+Restart=always
+RestartSec=10
+User=ubuntu
+Group=ubuntu
+
+[Install]
+WantedBy=multi-user.target
